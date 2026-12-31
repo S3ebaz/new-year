@@ -1,4 +1,4 @@
-"use strict";
+}"use strict";
 
 var NAME_KEY = "nuevo-ano-nombre";
 var NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M}\s'.-]*$/u;
@@ -414,14 +414,13 @@ function mount() {
     '<div class="cell"><span class="num" id="d-seconds">00</span><span class="unit">Segundos</span></div>' +
     "</div>" +
     '<p class="note" id="count-note"></p>' +
-    '<div class="row"><button type="button" class="quiet" id="simulate">Simular 00:00</button><button type="button" class="quiet" id="rename-count">Cambiar nombre</button></div>' +
+    '<div class="row"><button type="button" class="quiet" id="rename-count">Cambiar nombre</button></div>' +
     "</div>" +
     '<div id="view-party" hidden>' +
     '<p class="eyebrow">Medianoche</p>' +
     "<h1>¡Feliz Año Nuevo, <span id=\"party-name\"></span>!</h1>" +
     '<p class="message" id="party-copy"></p>' +
-    '<p class="hint" id="party-hint" hidden>Esto es una prueba. La cuenta real sigue en marcha.</p>' +
-    '<div class="row"><button type="button" class="quiet" id="rename-party">Cambiar nombre</button><button type="button" class="quiet" id="back" hidden>Volver a la cuenta</button></div>' +
+    '<div class="row"><button type="button" class="quiet" id="rename-party">Cambiar nombre</button></div>' +
     '<p class="sr" id="party-live" role="status"></p>' +
     "</div>" +
     '<form id="editor" class="editor" hidden>' +
@@ -433,7 +432,6 @@ function mount() {
 
   var view = "welcome";
   var name = loadName();
-  var simulated = false;
   var nodes = {
     welcome: document.getElementById("view-welcome"),
     count: document.getElementById("view-count"),
@@ -447,9 +445,7 @@ function mount() {
     countNote: document.getElementById("count-note"),
     partyName: document.getElementById("party-name"),
     partyCopy: document.getElementById("party-copy"),
-    partyHint: document.getElementById("party-hint"),
     partyLive: document.getElementById("party-live"),
-    back: document.getElementById("back"),
     days: document.getElementById("d-days"),
     hours: document.getElementById("d-hours"),
     minutes: document.getElementById("d-minutes"),
@@ -474,7 +470,7 @@ function mount() {
 
   function render() {
     var clock = readClock(new Date());
-    var party = Boolean(name && (simulated || clock.phase === "celebrate"));
+    var party = Boolean(name && clock.phase === "celebrate");
     if (!name) {
       show("welcome");
       sky.setCelebrate(false);
@@ -484,9 +480,6 @@ function mount() {
       show("party");
       nodes.partyName.textContent = name;
       nodes.partyCopy.textContent = celebrationMessage(clock.year);
-      var testing = simulated && clock.phase !== "celebrate";
-      nodes.partyHint.hidden = !testing;
-      nodes.back.hidden = !testing;
       if (nodes.partyLive.textContent !== "Feliz Año Nuevo, " + name) {
         nodes.partyLive.textContent = "Feliz Año Nuevo, " + name;
       }
@@ -526,16 +519,6 @@ function mount() {
     nodes.welcomeError.textContent = "";
   });
 
-  document.getElementById("simulate").addEventListener("click", function () {
-    simulated = true;
-    render();
-  });
-
-  document.getElementById("back").addEventListener("click", function () {
-    simulated = false;
-    render();
-  });
-
   document.getElementById("rename-count").addEventListener("click", openEditor);
   document.getElementById("rename-party").addEventListener("click", openEditor);
 
@@ -567,3 +550,4 @@ function mount() {
 }
 
 mount();
+
