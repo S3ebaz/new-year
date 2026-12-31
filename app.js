@@ -1,4 +1,4 @@
-}"use strict";
+"use strict";
 
 var NAME_KEY = "nuevo-ano-nombre";
 var NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M}\s'.-]*$/u;
@@ -550,4 +550,3 @@ function mount() {
 }
 
 mount();
-
